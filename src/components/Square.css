@@ -1,0 +1,90 @@
+/* Existing styles... */
+
+.square {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    font-size: 3.5rem;
+    font-weight: 700;
+    height: 100px;
+    width: 100px;
+    padding: 0;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ... existing hover/active styles ... */
+
+.square:hover:not(.filled) {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    cursor: pointer;
+}
+
+.square:active:not(.filled) {
+    transform: scale(0.95);
+}
+
+.square.filled {
+    cursor: default;
+}
+
+.square.winning {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: yellow;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    transform: scale(1.05);
+    z-index: 10;
+}
+
+.x-mark {
+    color: var(--primary-color);
+    text-shadow: 0 0 15px var(--primary-color);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.o-mark {
+    color: var(--secondary-color);
+    text-shadow: 0 0 15px var(--secondary-color);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    80% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .square {
+        height: 80px;
+        width: 80px;
+        font-size: 2.5rem;
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 350px) {
+    .square {
+        height: 70px;
+        width: 70px;
+        font-size: 2rem;
+    }
+}
